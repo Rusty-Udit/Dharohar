@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dharohar</title>
+<meta name="claude:search" content="Dharohar is a Hinglish Indian heritage website. Visitors pick places on an interactive map, read hidden facts, open Google Maps directions, save a trip list, browse living traditions and take a quiz. Maroon and saffron design.">
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* maroon field + saffron sun from the logo; wave divider echoes its flowing bands; map is the centre */
+:root{color-scheme:light;--maroon:#70020f;--saffron:#f86003;--paper:#fff;--wash:#f4eeee;--ink:#2a1114;--mute:#6d5558;--neel:#173b57;--disp:'Yatra One',Georgia,serif;--body:'Hind',system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--body)}
+h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.25;margin:0 0 .4em;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,40px);color:var(--maroon)}h3{font-size:23px}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}section{padding:56px 0}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+.btn,.chip{border:2px solid var(--maroon);border-radius:40px;padding:6px 18px;background:var(--paper);color:var(--maroon);font-weight:600;text-decoration:none;display:inline-block}
+.btn.solid,.chip[aria-pressed=true]{background:var(--maroon);color:#fff}
+:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--paper);border-bottom:1px solid #e6d9da;position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap;padding-block:8px}
+.brand{display:flex;align-items:center;gap:10px;font:28px var(--disp);color:var(--maroon);text-decoration:none;margin-right:auto}
+.brand img{width:48px;height:48px}
+nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:var(--ink);text-decoration:none;font-weight:600}nav a:hover{color:var(--saffron)}
+.hero{background:var(--maroon);color:#fff;padding:48px 0 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:center}
+.hero h1{font-size:clamp(40px,6.5vw,76px)}
+.hero p{font-size:20px;max-width:34em;color:#f8e6e6}
+.hero .btn{border-color:#fff}.hero .btn.solid{background:var(--saffron);border-color:var(--saffron);color:var(--ink)}
+.hero .ghost{background:transparent;color:#fff}
+.seal{justify-self:center;width:min(340px,75vw);aspect-ratio:1;border-radius:50%;background:#fff;padding:10px;box-shadow:0 0 0 14px var(--maroon),0 0 0 18px var(--saffron)}
+.seal img{width:100%;border-radius:50%;display:block}
+.wave{display:block;width:100%;height:70px;margin-top:28px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<header><div class="wrap">
+<a class="brand" href="#top"><img src="logo.png" alt="Dharohar logo">Dharohar</a>
+<nav><a href="#naksha">Naksha</a><a href="#sthal">Sthal</a><a href="#jeevit">Jeevit virasat</a><a href="#quiz">Quiz</a></nav>
+</div></header>
+<div class="hero" id="top">
+<div class="wrap">
+<div><h1>Bharat ki dharohar, ek naksha door</h1>
+<p>Qile, mandir, stupa, gufayein aur jungle. Kisi bhi jagah par click kijiye, uski andar ki baatein kholiye aur Google Maps par raasta dekhiye.</p>
+<a class="btn solid" href="#naksha">Naksha kholein</a> <button class="btn ghost" id="surprise">Koi bhi jagah dikhao</button></div>
+<div class="seal"><img src="logo.png" alt=""></div>
+</div>
+<svg class="wave" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path fill="none" stroke="#f86003" stroke-width="8" d="M0 24C200 24 200 52 420 52S760 14 960 24s180 18 240 14"/><path fill="#fff" d="M0 46C220 40 260 70 480 62S800 28 1000 42s150 16 200 10V70H0Z"/></svg>
+</div>
+
+<style>
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.mapgrid{display:grid;grid-template-columns:1.15fr 1fr;gap:28px;align-items:start}
+.mapbox{background:var(--neel);border-radius:18px;padding:8px}
+#map{width:100%;height:auto;display:block;touch-action:manipulation}
+.pin{cursor:pointer}.pin circle.d{stroke:#fff;stroke-width:2}
+.pin.sel circle.d{fill:#fff;stroke:var(--saffron);stroke-width:5}
+.pin text{opacity:0;fill:#fff;font:600 17px var(--body);paint-order:stroke;stroke:var(--neel);stroke-width:5px;pointer-events:none}
+.pin:hover text,.pin:focus text,.pin.sel text{opacity:1}
+.pin.off{display:none}
+.zoom{display:flex;gap:8px;padding:8px 4px 2px;align-items:center;color:#cfe0ee;font-size:14px;flex-wrap:wrap}
+.zoom button{background:transparent;border:1px solid #9dbbd3;color:#fff;border-radius:20px;padding:2px 14px}
+#detail{border-top:6px solid var(--saffron);background:var(--wash);border-radius:0 0 18px 18px;padding:22px}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:2px 16px;margin:12px 0}.facts dt{color:var(--mute)}.facts dd{margin:0;font-weight:600}
+details{background:#fff;border-radius:10px;margin:8px 0;padding:8px 14px}summary{cursor:pointer;font-weight:600;color:var(--maroon)}details p{margin:6px 0 2px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+@media(max-width:820px){.mapgrid{grid-template-columns:1fr}}
+</style>
+<section id="naksha"><div class="wrap">
+<h2>Virasat ka naksha</h2>
+<p>Bindu par click karein. Nazdeeki jagahon ke liye naksha zoom karein.</p>
+<div class="chips" id="filters"></div>
+<div class="mapgrid">
+<div class="mapbox"><svg id="map" role="group" aria-label="Bharat ke heritage sthalon ki sthiti"></svg>
+<div class="zoom"><button data-z="all">Poora naksha</button><button data-z="in">Zoom in</button><button data-z="out">Zoom out</button><span>Sthiti akshansh-deshantar par; seemayein nahi dikhayi gayi.</span></div></div>
+<article id="detail" aria-live="polite"></article>
+</div></div></section>
+
+<style>
+#q{width:100%;max-width:420px;padding:10px 16px;border:2px solid #d9c6c8;border-radius:40px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:0 24px;margin-top:18px}
+.row{border:0;border-top:2px solid var(--maroon);background:none;text-align:left;padding:12px 0 20px}
+.row b{display:block;font:400 21px var(--disp);color:var(--maroon)}.row span{color:var(--mute);font-size:15px}
+.row:hover b{color:#c24a00}
+#trip{background:var(--wash);border-radius:14px;padding:18px 22px;margin-top:26px}
+</style>
+<section id="sthal" style="padding-top:0"><div class="wrap">
+<h2>Sabhi sthal</h2>
+<input id="q" type="search" placeholder="Naam ya rajya likhein, jaise Rajasthan" aria-label="Sthal khojein">
+<div id="list"></div><p id="none" hidden>Koi sthal nahi mila. Doosra naam likhein ya filter "Sab" chunein.</p>
+<div id="trip"></div>
+</div></section>
+
+<style>
+#jeevit{background:var(--maroon);color:#fff}#jeevit h2{color:#fff}
+#jeevit .chip{background:transparent;color:#fff;border-color:#fff}
+#jeevit .chip[aria-pressed=true]{background:var(--saffron);border-color:var(--saffron);color:var(--ink)}
+#trad{border-left:6px solid var(--saffron);padding-left:20px;min-height:130px;max-width:44em}
+</style>
+<section id="jeevit"><div class="wrap">
+<h2>Jeevit virasat</h2>
+<p>Dharohar sirf patthar nahi hoti. Ye paramparayein UNESCO ki Intangible Cultural Heritage list mein hain.</p>
+<div class="chips" id="tchips"></div><div id="trad" aria-live="polite"></div>
+</div></section>
+
+<style>
+#qbox{max-width:620px}#opts{display:grid;gap:10px;margin:14px 0}
+.opt{text-align:left;border:2px solid #d9c6c8;background:#fff;border-radius:12px;padding:10px 16px}
+.opt.ok{border-color:#1d7a3a;background:#e5f4ea}.opt.no{border-color:#b3261e;background:#fbe9e7}
+footer{border-top:6px solid var(--saffron);padding:28px 0;text-align:center;color:var(--mute)}footer img{width:72px}
+</style>
+<section id="quiz"><div class="wrap" id="qbox"><h2>Virasat quiz</h2><div id="quizbody" aria-live="polite"></div></div></section>
+<footer><div class="wrap"><img src="logo.png" alt=""><p><b>Dharohar</b><br>Apni virasat ko jaaniye, sambhaliye. Yatra se pehle timing aur ticket official website par check karein.</p></div></footer>
+
+<script>
+const C={qila:["Qile aur mahal","#f86003"],mandir:["Mandir aur dharmik","#ffc533"],smarak:["Smarak aur nagar","#ff8fa3"],bauddh:["Bauddh sthal","#c7a6ff"],prakriti:["Prakriti","#63d29a"]};
+// id,name,state,cat,lat,lon,era,unesco,intro,facts[3]
+const S=[
+["taj","Taj Mahal","Uttar Pradesh","smarak",27.175,78.042,"17vi sadi, Mughal","1983","Shah Jahan ne Mumtaz Mahal ki yaad mein Yamuna kinare banwaya.",["Charon minar halke se bahar ki taraf jhuke hain, taaki girein to makbare par na girein.","Phoolon ki sajawat pietra dura hai: sangemarmar mein qeemti patthar jade gaye hain.","Subah, dopahar aur chandni raat mein marble ka rang alag dikhta hai."]],
+["qutub","Qutub Minar","Delhi","smarak",28.524,77.185,"12vi–13vi sadi","1993","Lagbhag 73 metre ooncha minar, Delhi Sultanat ki pehchaan.",["Qutb-ud-din Aibak ne shuru kiya, Iltutmish ne aage badhaya.","Paas khada Lauh Stambh lagbhag 1600 saal purana hai aur zang se bacha raha hai.","Upar ki manzilon mein laal balua patthar ke saath sangemarmar bhi laga hai."]],
+["amer","Amer Qila","Rajasthan","qila",26.986,75.851,"16vi sadi se","2013 (Hill Forts)","Jaipur ke paas Aravalli ki pahadi par Kachhwaha rajaon ka qila.",["Sheesh Mahal ke chhote sheeshe ek diye ki roshni ko bhi chamka dete hain.","Ye Rajasthan ke chhah pahadi qilon wali UNESCO listing ka hissa hai.","Neeche Maota jheel qile ke liye paani ka sahara thi."]],
+["raigad","Raigad Qila","Maharashtra","qila",18.234,73.440,"17vi sadi, Maratha","2025 (Maratha Military Landscapes)","Chhatrapati Shivaji Maharaj ki rajdhani.",["1674 mein yahin Shivaji Maharaj ka rajyabhishek hua tha.","Seedhi khadi chattanein hi qile ki sabse badi suraksha thi.","Aaj ropeway se bhi upar ja sakte hain."]],
+["shalimar","Shalimar Bagh","Jammu & Kashmir","qila",34.149,74.873,"1619, Mughal","","Srinagar mein Dal jheel ke paas Jahangir ka banwaya bagh.",["Bagh seedhinuma terraces mein bana hai.","Beech se behti nahar pahadi jharne ke paani se chalti hai.","Patjhad mein chinar ke patte poore bagh ko laal kar dete hain."]],
+["golden","Harmandir Sahib","Punjab","mandir",31.620,74.877,"16vi sadi se","","Amritsar ka Golden Temple, Sikh dharm ka kendriya gurdwara.",["Chaar darwaze batate hain ki har taraf se har kisi ka swagat hai.","Langar mein roz hazaron log ek saath muft bhojan karte hain.","Maharaja Ranjit Singh ke samay upari hisse par sona chadhaya gaya."]],
+["khajuraho","Khajuraho","Madhya Pradesh","mandir",24.853,79.933,"10vi–11vi sadi, Chandela","1986","Nagara shaili ke mandir aur baareek moortikala.",["Kabhi lagbhag 85 mandir the, aaj karib 25 bache hain.","Yahan Hindu aur Jain dono mandir samooh hain.","Kandariya Mahadev ka shikhar parvat jaisa uthta hai."]],
+["konark","Konark Surya Mandir","Odisha","mandir",19.887,86.095,"13vi sadi","1984","Surya dev ke vishal rath ke roop mein bana mandir.",["Rath mein 24 nakkashidar pahiye hain.","Pahiyon ki teeliyon ki parchhayi se samay ka andaza lagaya ja sakta hai.","Saat ghode rath ko kheenchte dikhaye gaye hain."]],
+["brihad","Brihadisvara Mandir","Tamil Nadu","mandir",10.783,79.132,"1010 ke aaspaas, Chola","1987 (Chola Mandir)","Thanjavur mein Rajaraja Chola I ka banwaya Shiv mandir.",["Vimana lagbhag 60 metre se ooncha hai.","Mandir mukhya roop se granite se bana hai, jo door se laana pada.","Hazaar saal baad bhi yahan pooja hoti hai."]],
+["mahab","Mahabalipuram","Tamil Nadu","mandir",12.617,80.193,"7vi–8vi sadi, Pallava","1984","Samundar kinare chattan kaat kar bane mandir aur shilp.",["Pancha Rathas ko ek hi chattan shrinkhla se tarasha gaya.","Arjuna's Penance duniya ke bade khule shilp-paton mein gina jata hai.","Shore Temple samundar ki hawa sehta hua aaj bhi khada hai."]],
+["hampi","Hampi","Karnataka","smarak",15.335,76.460,"14vi–16vi sadi, Vijayanagara","1986","Tungabhadra kinare Vijayanagara samrajya ki rajdhani.",["Vitthala mandir ke kuch stambh thapthapane par sur jaisi goonj dete hain.","Patthar ka rath 50 rupaye ke note par hai.","Virupaksha mandir mein aaj bhi pooja hoti hai."]],
+["ajanta","Ajanta Gufayein","Maharashtra","bauddh",20.552,75.700,"2sri sadi BCE se","1983","Chattan mein kati lagbhag 30 Bauddh gufayein.",["Deewaron par Jataka kathaon ke chitra hain.","1819 mein ek British afsar ne shikaar ke dauran inhe dobara dekha.","Gufayein ghode ki naal jaisi ghaati mein bani hain."]],
+["ellora","Ellora Gufayein","Maharashtra","mandir",20.027,75.179,"6thi–10vi sadi","1983","Hindu, Bauddh aur Jain gufayein ek hi pahadi mein.",["Kailasa mandir (Gufa 16) ek hi chattan ko upar se neeche kaat kar bana.","Kul 34 pramukh gufayein aam taur par gini jaati hain.","Teen dharmon ka saath-saath hona iski khaas pehchaan hai."]],
+["sanchi","Sanchi Stupa","Madhya Pradesh","bauddh",23.479,77.740,"3sri sadi BCE se","1989","Samrat Ashoka ke samay shuru hua mahan stupa.",["Chaar toran dwaron par Buddha ke jeevan aur Jataka ke drishya hain.","Shuruaati kala mein Buddha ko pratikon se dikhaya gaya, jaise ped ya chakra.","200 rupaye ke note par Sanchi Stupa hai."]],
+["sarnath","Sarnath","Uttar Pradesh","bauddh",25.381,83.025,"3sri sadi BCE se","2026","Varanasi ke paas jahan Buddha ne pehla updesh diya.",["Ashok stambh ka Singh Shirsh Bharat ka rashtriya chinh hai.","Dhamek Stupa yahan ki sabse badi pehchaan hai.","July 2026 mein ye Bharat ka 45vaan UNESCO World Heritage sthal bana."]],
+["nalanda","Nalanda Mahavihara","Bihar","bauddh",25.137,85.443,"5vi–12vi sadi","2016","Prachin duniya ka prasiddh shiksha kendra.",["Cheeni yatri Xuanzang ne yahan padhai ki thi.","Door-door ke deshon se vidyarthi aate the.","12vi sadi ke ant mein hamle ke baad ye ujad gaya."]],
+["rani","Rani ki Vav","Gujarat","smarak",23.859,72.102,"11vi sadi","2014","Patan ki shandaar baoli, Rani Udayamati se judi.",["Ye ulte mandir jaisi hai: seedhiyan neeche paani tak utarti hain.","Deewaron par sainkdon moortiyan hain.","100 rupaye ke note par yahi baoli hai."]],
+["dhola","Dholavira","Gujarat","smarak",23.887,70.214,"Harappa sabhyata","2021","Kutch mein hazaron saal purana yojnabaddh nagar.",["Paani jama karne ke bade hauz aur nahrein mili hain.","Sindhu lipi ke bade aksharon wala ek 'signboard' mila hai.","Nagar Khadir bet par basa tha."]],
+["goa","Old Goa ke Girjaghar","Goa","mandir",15.501,73.912,"16vi–17vi sadi","1986","Purtgali daur ke girjaghar aur convent.",["Bom Jesus Basilica mein St. Francis Xavier ke avshesh rakhe hain.","Se Cathedral Asia ke bade girjaghron mein gina jata hai.","Imaraton mein Baroque aur Manueline shailiyan dikhti hain."]],
+["csmt","Chhatrapati Shivaji Terminus","Maharashtra","smarak",18.940,72.835,"1888","2004","Mumbai ka chalta-phirta heritage railway station.",["Victorian Gothic aur Bharatiya shaili ka mel hai.","Architect F. W. Stevens the.","Har din lakhon yatri yahan se guzarte hain."]],
+["santi","Santiniketan","West Bengal","smarak",23.680,87.685,"20vi sadi","2023","Rabindranath Tagore ka shiksha aur kala ka basera.",["Kai kaksha khule aasman aur pedon ke neeche lagti hain.","Visva-Bharati vishwavidyalaya yahin hai.","Poush Mela yahan ka mashhoor utsav hai."]],
+["moidam","Charaideo Moidams","Assam","smarak",26.942,94.875,"13vi–19vi sadi, Ahom","2024","Ahom rajvansh ke teele-numa samadhi sthal.",["Mitti ke teelon ke andar eent ya patthar ke kaksh hain.","Ahom shasan lagbhag 600 saal chala.","Ye Northeast ka pehla cultural World Heritage sthal hai."]],
+["kazi","Kaziranga","Assam","prakriti",26.578,93.171,"National Park","1985","Brahmaputra ke maidan mein ek-seeng wale gaindon ka ghar.",["Duniya ke adhiktar ek-seeng wale gainde yahin rehte hain.","Baagh, haathi aur jangli bhains bhi milte hain.","Har saal ki baadh ghaas ke maidanon ko naya jeevan deti hai."]],
+["sundar","Sundarbans","West Bengal","prakriti",21.950,88.900,"Mangrove van","1987","Ganga-Brahmaputra delta ka vishal mangrove jungle.",["Yahan ke Bengal tiger khaare paani mein tairte hain.","Mangrove ki jadein hawa lene ke liye mitti se bahar nikalti hain.","Ye jungle toofaanon ke khilaaf prakritik deewar hai."]],
+["khang","Khangchendzonga","Sikkim","prakriti",27.702,88.148,"National Park","2016 (Mixed)","Duniya ke teesre sabse oonche parvat ke aaspaas ka kshetra.",["Ye Bharat ka ekmaatra mixed (prakriti + sanskriti) World Heritage sthal hai.","Sikkim ke log parvat ko pavitra maante hain.","Red panda aur snow leopard jaise jeev yahan milte hain."]]
+];
+const T=[["Vedic path","2008","Vedon ke mantron ko hazaron saal se bolkar, sunkar aur yaad karke aage badhaya gaya hai."],["Ramlila","2008","Ramayan ka lok-manchan, khaaskar Dussehra ke dinon mein."],["Kutiyattam","2008","Kerala ka prachin Sanskrit rangmanch."],["Chhau","2010","Jharkhand, West Bengal aur Odisha ka veer-ras bhara nritya, kai jagah mukhauton ke saath."],["Yoga","2016","Shareer, saans aur mann ko jodne ki parampara."],["Kumbh Mela","2017","Prayagraj, Haridwar, Ujjain aur Nashik mein lagne wala vishal teerth mela."],["Durga Puja","2021","Kolkata ka utsav, jab poora shehar kala ki gallery ban jata hai."],["Garba","2023","Gujarat ka Navratri nritya, deep ya Devi ke charon or ghera banakar."],["Deepavali","2025","Roshni ka tyohaar: diye, rangoli, mithaai aur apnon ka saath."]];
+const Q=[["Konark mandir kis devta ko samarpit hai?",["Shiv","Surya","Vishnu"],1],["Bharat ka rashtriya chinh kahan ke Ashok stambh se liya gaya?",["Sanchi","Nalanda","Sarnath"],2],["100 rupaye ke note par kya hai?",["Rani ki Vav","Hampi ka rath","Laal Qila"],0],["Kailasa mandir kahan hai?",["Ajanta","Ellora","Hampi"],1],["Ek-seeng wale gainde ke liye kaunsa park mashhoor hai?",["Sundarbans","Kaziranga","Khangchendzonga"],1]];
+
+const $=i=>document.getElementById(i),NS="http://www.w3.org/2000/svg";
+const X=lon=>(lon-68)*24*.925+40, Y=lat=>(36-lat)*24+20;
+const W=730,H=730;let view=[0,0,W,H],cat="all",cur="taj",saved=[];
+try{saved=JSON.parse(localStorage.getItem("dh-trip"))||[]}catch(e){}
+function el(n,a,p){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e}
+const map=$("map"),back=el("g",{"aria-hidden":"true"},map),pins={};
+for(let lon=70;lon<=95;lon+=5){el("line",{x1:X(lon),x2:X(lon),y1:0,y2:H,stroke:"#fff",opacity:.1},back);el("text",{x:X(lon)+4,y:H-8,fill:"#9dbbd3","font-size":13},back).textContent=lon+"°E"}
+for(let lat=10;lat<=35;lat+=5){el("line",{y1:Y(lat),y2:Y(lat),x1:0,x2:W,stroke:"#fff",opacity:.1},back);el("text",{x:6,y:Y(lat)-4,fill:"#9dbbd3","font-size":13},back).textContent=lat+"°N"}
+[["Himalaya",85,30.6],["Thar",71,27],["Dakkan",77.6,17.6],["Arab Sagar",68.4,15],["Bangal ki Khadi",85.5,14]].forEach(([t,lo,la])=>el("text",{x:X(lo),y:Y(la),fill:"#9dbbd3","font-size":22,"font-family":"Yatra One"},back).textContent=t);
+S.forEach(s=>{const[id,name,,c,lat,lon]=s;const g=el("g",{class:"pin",tabindex:0,role:"button","aria-label":name},map);
+el("circle",{r:16,fill:"transparent"},g);el("circle",{class:"d",r:8,fill:C[c][1]},g);
+const left=lon>85;el("text",{x:left?-14:14,y:6,"text-anchor":left?"end":"start"},g).textContent=name;
+g.onclick=()=>select(id);g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(id)}};pins[id]=g});
+function draw(){map.setAttribute("viewBox",view.join(" "));const k=Math.max(view[2]/W,.3);
+S.forEach(s=>pins[s[0]].setAttribute("transform",`translate(${X(s[5])} ${Y(s[4])}) scale(${k})`))}
+function zoom(f,cx,cy){const w=Math.min(W,Math.max(W/5,view[2]*f));view=[Math.min(W-w,Math.max(0,cx-w/2)),Math.min(H-w,Math.max(0,cy-w/2)),w,w];draw()}
+document.querySelectorAll("[data-z]").forEach(b=>b.onclick=()=>{const s=S.find(s=>s[0]===cur);
+b.dataset.z==="all"?(view=[0,0,W,H],draw()):zoom(b.dataset.z==="in"?.6:1.67,X(s[5]),Y(s[4]))});
+const gm=s=>encodeURIComponent(s[1]+", "+s[2]+", India");
+function select(id,scroll){const s=S.find(s=>s[0]===id);if(!s)return;cur=id;
+for(const k in pins)pins[k].classList.toggle("sel",k===id);map.appendChild(pins[id]);
+const [,name,state,c,lat,lon,era,un,intro,f]=s,on=saved.includes(id);
+$("detail").innerHTML=`<h3>${name}</h3><p>${intro}</p><dl class="facts"><dt>Rajya</dt><dd>${state}</dd><dt>Kaal</dt><dd>${era}</dd><dt>UNESCO</dt><dd>${un||"Is list mein nahi"}</dd><dt>Sthiti</dt><dd>${lat}°N, ${lon}°E</dd></dl>
+<b>Andar ki baat</b>${f.map((t,i)=>`<details><summary>${["Pehla raaz","Doosra raaz","Teesra raaz"][i]}</summary><p>${t}</p></details>`).join("")}
+<div class="actions"><a class="btn solid" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${gm(s)}">Google Maps kholein</a><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${gm(s)}">Raasta dekhein</a><button class="btn" id="save">${on?"List se hatayein":"Yatra list mein jodein"}</button></div>`;
+$("save").onclick=()=>{saved=on?saved.filter(x=>x!==id):[...saved,id];store();select(id)};
+if(scroll)$("detail").scrollIntoView({block:"center"})}
+function store(){try{localStorage.setItem("dh-trip",JSON.stringify(saved))}catch(e){}trip()}
+function trip(){const t=S.filter(s=>saved.includes(s[0]));$("trip").innerHTML=`<h3>Meri yatra list (${t.length})</h3>`+(t.length?`<div class="chips">${t.map(s=>`<button class="chip" data-id="${s[0]}">${s[1]}</button>`).join("")}</div>`:"<p>Kisi sthal ko chunkar \"Yatra list mein jodein\" dabayein.</p>");
+$("trip").querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>select(b.dataset.id,true))}
+function filter(){const q=$("q").value.trim().toLowerCase();let n=0;
+$("list").innerHTML="";S.forEach(s=>{const okC=cat==="all"||s[3]===cat;pins[s[0]].classList.toggle("off",!okC);
+if(okC&&(s[1]+" "+s[2]).toLowerCase().includes(q)){n++;const b=document.createElement("button");b.className="row";b.innerHTML=`<b>${s[1]}</b><span>${s[2]}, ${C[s[3]][0]}</span>`;b.onclick=()=>select(s[0],true);$("list").appendChild(b)}});$("none").hidden=n>0}
+[["all",["Sab",""]],...Object.entries(C)].forEach(([k,[label,col]])=>{const b=document.createElement("button");b.className="chip";b.setAttribute("aria-pressed",k==="all");
+b.innerHTML=(col?`<span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:${col};margin-right:7px"></span>`:"")+label;
+b.onclick=()=>{cat=k;[...$("filters").children].forEach(x=>x.setAttribute("aria-pressed",x===b));filter();
+const s=S.find(s=>s[0]===cur);if(k!=="all"&&s[3]!==k)select(S.find(s=>s[3]===k)[0])};$("filters").appendChild(b)});
+$("q").oninput=filter;
+$("surprise").onclick=()=>{const o=S.filter(s=>s[0]!==cur);$("filters").children[0].click();select(o[Math.random()*o.length|0][0],true)};
+function trad(i){[...$("tchips").children].forEach((b,j)=>b.setAttribute("aria-pressed",i===j));$("trad").innerHTML=`<h3>${T[i][0]}</h3><p>${T[i][2]}</p><p>UNESCO list mein: ${T[i][1]}</p>`}
+T.forEach((t,i)=>{const b=document.createElement("button");b.className="chip";b.textContent=t[0];b.onclick=()=>trad(i);$("tchips").appendChild(b)});
+let qi=0,score=0;
+function quiz(){const box=$("quizbody");if(qi===Q.length){box.innerHTML=`<h3>Aapka score: ${score} / ${Q.length}</h3><button class="btn solid" id="again">Dobara khelein</button>`;$("again").onclick=()=>{qi=score=0;quiz()};return}
+const[t,o,a]=Q[qi];box.innerHTML=`<p><b>Sawaal ${qi+1} / ${Q.length}:</b> ${t}</p><div id="opts">${o.map(x=>`<button class="opt">${x}</button>`).join("")}</div><button class="btn solid" id="next" hidden>Aage badhein</button>`;
+const bs=box.querySelectorAll(".opt");bs.forEach((b,i)=>b.onclick=()=>{if(i===a)score++;bs.forEach((x,j)=>{x.disabled=true;if(j===a){x.classList.add("ok");x.textContent+=" ✓ sahi"}});if(i!==a){b.classList.add("no");b.textContent+=" ✗"}$("next").hidden=false});
+$("next").onclick=()=>{qi++;quiz()}}
+draw();filter();select(S.some(s=>s[0]===location.hash.slice(1))?location.hash.slice(1):"taj");trip();trad(0);quiz();
+</script>
+</body>
+</html>
